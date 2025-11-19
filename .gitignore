@@ -1,4 +1,4 @@
-# Python cache / bytecode
+# Byte-compiled / cache files
 __pycache__/
 *.py[cod]
 *$py.class
@@ -12,27 +12,18 @@ env/
 db.sqlite3
 *.log
 
-# Media & static generated files
+# Media & generated artifacts
 media/encrypted/
 media/decrypted/
 media/keys/
 media/*.enc
 media/*.sig
 
-# IDE / editor
+# IDE / editors
 .idea/
 .vscode/
 *.code-workspace
 
-# OS generated files
+# System artifacts
 .DS_Store
 Thumbs.db
-
-
-#VENV
-.venv/
-.venv/bin
-.venv/bin
-/venv
-.venv/*
-venv/*

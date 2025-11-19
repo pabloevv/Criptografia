@@ -10,15 +10,21 @@ Aplicación web en Django que implementa un flujo de cifrado híbrido (AES‑256
 
 ## Instalación
 
-1. Ubícate en la carpeta del proyecto (`securevault/`).
-2. Crea un entorno virtual aislado:
+1. Ubícate en la carpeta del proyecto.
+2. Ejecuta el script de preparación que crea `.venv`:
 
    ```bash
-   python3 -m venv .venv        # o: python3 -m virtualenv .venv
-   source .venv/bin/activate    # en Windows: .venv\Scripts\activate
+   ./setup_venv.sh
    ```
 
-3. Instala las dependencias sólo dentro de ese entorno:
+3. Activa el entorno recién creado:
+
+   ```bash
+   source .venv/bin/activate      # Unix
+   .venv\Scripts\Activate.ps1     # PowerShell
+   ```
+
+4. Instala las dependencias sólo dentro de ese entorno:
 
    ```bash
    pip install --upgrade pip
