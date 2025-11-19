@@ -1,0 +1,38 @@
+# Python cache / bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django / DB artifacts
+db.sqlite3
+*.log
+
+# Media & static generated files
+media/encrypted/
+media/decrypted/
+media/keys/
+media/*.enc
+media/*.sig
+
+# IDE / editor
+.idea/
+.vscode/
+*.code-workspace
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+
+#VENV
+.venv/
+.venv/bin
+.venv/bin
+/venv
+.venv/*
+venv/*

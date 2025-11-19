@@ -1,0 +1,66 @@
+:root {
+    --securevault-bg: #101822;
+    --securevault-panel: #1c2533;
+    --securevault-gradient-top: #1b263b;
+    --securevault-gradient-bottom: #0f1724;
+}
+
+body {
+    background: radial-gradient(circle at top, #1d2a44 0%, #0b0f17 60%) fixed;
+    min-height: 100vh;
+}
+
+.bg-panel {
+    background-color: var(--securevault-panel);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bg-secondary-gradient {
+    background: linear-gradient(135deg, var(--securevault-gradient-top), var(--securevault-gradient-bottom));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card {
+    border-radius: 1rem;
+}
+
+.form-control,
+.form-control:focus,
+.form-select {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.form-control::file-selector-button {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: none;
+}
+
+.list-group-item {
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.navbar-brand {
+    letter-spacing: 0.05em;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6a4dfa, #3d8bfd);
+    border: none;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-outline-info {
+    color: #6de9ff;
+    border-color: #6de9ff;
+}
+
+.btn-outline-info:hover {
+    background-color: #6de9ff;
+    color: #0b1520;
+}

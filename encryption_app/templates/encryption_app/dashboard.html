@@ -1,0 +1,187 @@
+{% extends 'encryption_app/base.html' %}
+
+{% block content %}
+<section class="mb-5">
+    <div class="card bg-secondary-gradient shadow">
+        <div class="card-body">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+                <div>
+                    <p class="text-uppercase small text-muted mb-1">Panel principal</p>
+                    <h1 class="display-6 text-white">Cofre de Encriptación Post-Cuántico</h1>
+                    <p class="mb-0 text-light-emphasis">
+                        Protege archivos con AES-256 + firmas Dilithium y comparte paquetes cifrados desde una sola pantalla.
+                    </p>
+                </div>
+                <div class="text-md-end mt-3 mt-md-0">
+                    {% if pqcrypto_ready %}
+                        <span class="badge bg-success">Dilithium listo</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Dilithium no disponible (usando fallback)</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="upload" class="mb-5">
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card bg-panel shadow h-100">
+                <div class="card-body">
+                    <h2 class="h4 mb-3 text-white">Subir archivo</h2>
+                    <p class="text-light-emphasis small mb-4">El archivo se cifrará con AES-256 en modo GCM y se firmará con Dilithium.</p>
+                    <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="encrypt">
+                        <div class="mb-3">
+                            {{ encryption_form.file_to_encrypt.label_tag }}
+                            {{ encryption_form.file_to_encrypt }}
+                            {% for error in encryption_form.file_to_encrypt.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            Encriptar y Firmar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card bg-panel shadow h-100">
+                <div class="card-body">
+                    <h2 class="h4 mb-3 text-white">Resultado reciente</h2>
+                    {% if latest_encryption %}
+                        <p class="text-light-emphasis small mb-3">
+                            Archivos disponibles para descarga segura. Comparta la clave sólo por canales confiables.
+                        </p>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item bg-panel text-light">
+                                <span class="fw-semibold">Archivo original:</span> {{ latest_encryption.original_filename }}
+                            </li>
+                            <li class="list-group-item bg-panel text-light">
+                                <a class="link-info" href="{{ latest_encryption.encrypted_file }}" download>Descargar cifrado (.enc)</a>
+                            </li>
+                            <li class="list-group-item bg-panel text-light">
+                                <a class="link-info" href="{{ latest_encryption.signature_file }}" download>Descargar firma (.sig)</a>
+                            </li>
+                            <li class="list-group-item bg-panel text-light">
+                                <a class="link-info" href="{{ latest_encryption.bundle_file }}" download>Bundle de claves (JSON)</a>
+                            </li>
+                            <li class="list-group-item bg-panel text-light d-flex flex-column gap-2">
+                                <a class="link-secondary" href="{{ latest_encryption.aes_key_file }}" download>Clave AES (.bin)</a>
+                                <a class="link-secondary" href="{{ latest_encryption.dilithium_public_file }}" download>Clave pública Dilithium</a>
+                                <a class="link-secondary" href="{{ latest_encryption.dilithium_private_file }}" download>Clave privada Dilithium</a>
+                            </li>
+                        </ul>
+                        <p class="text-light-emphasis small mt-3">
+                            Algoritmo de firma empleado: <span class="fw-semibold">{{ latest_encryption.signature_algorithm }}</span>
+                        </p>
+                    {% else %}
+                        <div class="text-center text-muted py-4">
+                            <p class="mb-0">Aún no se ha procesado ningún archivo.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="email" class="mb-5">
+    <div class="card bg-panel shadow">
+        <div class="card-body">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3">
+                <div>
+                    <h2 class="h4 text-white mb-1">Enviar por correo</h2>
+                    <p class="text-light-emphasis small mb-0">Adjunta el .enc y la firma .sig para compartirlos con el destinatario.</p>
+                </div>
+            </div>
+            <form method="post" enctype="multipart/form-data" class="row g-3">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="send_email">
+                <div class="col-md-4">
+                    {{ email_form.recipient_email.label_tag }}
+                    {{ email_form.recipient_email }}
+                    {% for error in email_form.recipient_email.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-md-4">
+                    {{ email_form.encrypted_file.label_tag }}
+                    {{ email_form.encrypted_file }}
+                    {% for error in email_form.encrypted_file.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-md-4">
+                    {{ email_form.signature_file.label_tag }}
+                    {{ email_form.signature_file }}
+                    {% for error in email_form.signature_file.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-outline-info">Enviar archivo y firma</button>
+                </div>
+            </form>
+            <p class="text-light-emphasis small mt-3">
+                * Configura las variables <code>SECUREVAULT_EMAIL_*</code> para usar un servidor SMTP real (p. ej. Gmail con contraseña de aplicación).
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="decrypt" class="mb-5">
+    <div class="card bg-panel shadow">
+        <div class="card-body">
+            <h2 class="h4 text-white mb-3">Verificar y desencriptar</h2>
+            <p class="text-light-emphasis small">Sube el paquete cifrado, la firma y el bundle de claves generado durante el cifrado.</p>
+            <form method="post" enctype="multipart/form-data" class="row g-3">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="decrypt">
+                <div class="col-md-4">
+                    {{ decryption_form.encrypted_file.label_tag }}
+                    {{ decryption_form.encrypted_file }}
+                    {% for error in decryption_form.encrypted_file.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-md-4">
+                    {{ decryption_form.signature_file.label_tag }}
+                    {{ decryption_form.signature_file }}
+                    {% for error in decryption_form.signature_file.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-md-4">
+                    {{ decryption_form.key_bundle.label_tag }}
+                    {{ decryption_form.key_bundle }}
+                    <div class="form-text text-light-emphasis">{{ decryption_form.key_bundle.help_text }}</div>
+                    {% for error in decryption_form.key_bundle.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success">Verificar y Desencriptar</button>
+                </div>
+            </form>
+            {% if decryption_result %}
+                <div class="alert alert-success mt-4">
+                    Archivo desencriptado correctamente.
+                    <div class="mt-2">
+                        <a class="btn btn-outline-light btn-sm" href="{{ decryption_result.decrypted_file }}" download>
+                            Descargar archivo
+                        </a>
+                    </div>
+                    <p class="small text-dark mt-2 mb-0">
+                        Nombre original: {{ decryption_result.original_filename }} |
+                        Firma: {{ decryption_result.signature_algorithm }}
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
