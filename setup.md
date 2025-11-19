@@ -6,10 +6,14 @@
    cd /mnt/d/cripto/avance
    ```
 
-2. Ejecuta el script que crea el entorno virtual `.venv` en la raíz:
+2. Ejecuta el script adecuado según tu entorno para crear `.venv`:
 
    ```bash
+   # Unix / WSL
    ./setup_venv.sh
+
+   # Windows PowerShell (desde D:\cripto\avance)
+   .\scripts\bootstrap.ps1
    ```
 
    Si el script ya está hecho, se limitará a confirmar que el entorno existe.
@@ -21,7 +25,7 @@
    .venv\Scripts\Activate.ps1     # PowerShell
    ```
 
-4. Con el entorno activo, actualiza `pip` e instala las dependencias necesarias:
+4. El script anterior ya instala los requerimientos; si necesitas volver a asegurarte, ejecuta desde el entorno activo:
 
    ```bash
    pip install --upgrade pip
@@ -35,7 +39,7 @@
    python manage.py migrate
    ```
 
-6. (Opcional) Si necesitas panel de administración, crea un superusuario:
+6. (Opcional)(Opcional)(Opcional)(Opcional) Si necesitas panel de administración, crea un superusuario:
 
    ```bash
    python manage.py createsuperuser
@@ -47,9 +51,9 @@
    python manage.py runserver
    ```
 
-8. Abre el navegador en `http://127.0.0.1:8000/` y sigue el flujo de cifrado/firmado.
 
-9. Para usar correo SMTP, configura estas variables antes de `runserver`:
+
+8. Para usar correo SMTP, configura estas variables antes de `runserver`:
 
    ```bash
    export SECUREVAULT_EMAIL_USER=tu_correo@gmail.com
@@ -59,4 +63,4 @@
    export SECUREVAULT_SECRET_KEY="cambia-esta-clave"
    ```
 
-10. Cuando termines, detén el servidor con `Ctrl+C` y desactiva el entorno con `deactivate`.
+9. Cuando termines, detén el servidor con `Ctrl+C` y desactiva el entorno con `deactivate`.
