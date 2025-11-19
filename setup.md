@@ -51,9 +51,9 @@
    python manage.py runserver
    ```
 
-8. Abre el navegador en `http://127.0.0.1:8000/` y sigue el flujo de cifrado/firmado.
 
-9. Para usar correo SMTP, configura estas variables antes de `runserver`:
+
+8. Para usar correo SMTP, configura estas variables antes de `runserver`:
 
    ```bash
    export SECUREVAULT_EMAIL_USER=tu_correo@gmail.com
@@ -63,4 +63,4 @@
    export SECUREVAULT_SECRET_KEY="cambia-esta-clave"
    ```
 
-10. Cuando termines, detén el servidor con `Ctrl+C` y desactiva el entorno con `deactivate`.
+9. Cuando termines, detén el servidor con `Ctrl+C` y desactiva el entorno con `deactivate`.
