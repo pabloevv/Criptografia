@@ -11,10 +11,14 @@ Aplicación web en Django que implementa un flujo de cifrado híbrido (AES‑256
 ## Instalación
 
 1. Ubícate en la carpeta del proyecto.
-2. Ejecuta el script de preparación que crea `.venv`:
+2. Ejecuta el script de preparación que crea `.venv` y, además, instala automáticamente las dependencias (`requirements.txt`). Usa el script Unix si estás en WSL y el script PowerShell si trabajas en Windows:
 
    ```bash
+   # Unix / WSL
    ./setup_venv.sh
+
+   # Windows PowerShell (desde D:\cripto\avance)
+   .\scripts\bootstrap.ps1
    ```
 
 3. Activa el entorno recién creado:
@@ -24,7 +28,7 @@ Aplicación web en Django que implementa un flujo de cifrado híbrido (AES‑256
    .venv\Scripts\Activate.ps1     # PowerShell
    ```
 
-4. Instala las dependencias sólo dentro de ese entorno:
+4. (Opcional) Si necesitas asegurar dependencias actualizadas, vuelve a ejecutar desde el entorno activo:
 
    ```bash
    pip install --upgrade pip
