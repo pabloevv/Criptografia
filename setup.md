@@ -29,7 +29,7 @@ source .venv/bin/activate      # Unix / WSL
 .\.venv\Scripts\Activate.ps1   # PowerShell
 ```
 
-## 4) Variables de entorno recomendadas
+## 4) Variables de entorno recomendadas (NO NECESARIO DE MOMENTO)
 Configúralas antes de iniciar el servidor:
 ```bash
 export SECUREVAULT_SECRET_KEY="cambia-esta-clave"   # Usa un valor propio
