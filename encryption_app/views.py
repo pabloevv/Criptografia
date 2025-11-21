@@ -15,17 +15,24 @@ from .services.crypto_service import (
     verify_and_decrypt_files,
 )
 
+DEMO_AUTH_SESSION_KEY = 'demo_authenticated'
+
 
 def login_view(request: HttpRequest) -> HttpResponse:
     if request.method == 'POST':
+        request.session[DEMO_AUTH_SESSION_KEY] = True
         messages.info(request, 'Autenticación simulada. Redirigiendo al tablero.')
         return redirect('dashboard')
-    return render(request, 'encryption_app/login.html')
+    request.session[DEMO_AUTH_SESSION_KEY] = False
+    return render(request, 'encryption_app/login.html', {'nav_variant': 'login'})
 
 
 def about_view(request: HttpRequest) -> HttpResponse:
     """Vista para la página Acerca de."""
-    return render(request, 'encryption_app/about.html')
+    nav_variant = 'default'
+    if not request.session.get(DEMO_AUTH_SESSION_KEY, False):
+        nav_variant = 'about_prelogin'
+    return render(request, 'encryption_app/about.html', {'nav_variant': nav_variant})
 
 
 def dashboard_view(request: HttpRequest) -> HttpResponse:

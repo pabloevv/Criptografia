@@ -36,13 +36,7 @@
           </div>
         </form>
         <div class="text-center mt-3">
-          <a
-            href="{% static 'videos/login.mp4' %}"
-            class="btn btn-outline-light"
-            target="_blank"
-          >
-            ¿Necesitas ayuda para ingresar?
-          </a>
+          {% include "encryption_app/components/help_button.html" with video_path="videos/login.mp4" %}
         </div>
       </div>
     </div>

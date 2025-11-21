@@ -1,5 +1,8 @@
 {% load static %}
-<a href="{% static video_path %}" class="btn btn-outline-light btn-sm" target="_blank">
+<button
+    type="button"
+    class="btn btn-outline-light btn-sm help-video-trigger"
+    data-video-url="{% static video_path %}"
+>
     ¿Necesitas ayuda?
-</a>
-
+</button>
