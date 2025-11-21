@@ -23,6 +23,11 @@ def login_view(request: HttpRequest) -> HttpResponse:
     return render(request, 'encryption_app/login.html')
 
 
+def about_view(request: HttpRequest) -> HttpResponse:
+    """Vista para la página Acerca de."""
+    return render(request, 'encryption_app/about.html')
+
+
 def dashboard_view(request: HttpRequest) -> HttpResponse:
     encryption_form = EncryptionForm()
     email_form = EmailForm()

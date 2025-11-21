@@ -1,0 +1,433 @@
+{% extends 'encryption_app/base.html' %}
+
+{% block content %}
+<section class="mb-5">
+    <div class="card bg-secondary-gradient shadow">
+        <div class="card-body text-center">
+            <h1 class="display-5 text-white mb-2">Sistema de Encofrado Post-Cuántico</h1>
+            <p class="lead text-light-emphasis mb-0">SecureVault</p>
+        </div>
+    </div>
+</section>
+
+<!-- Colaboradores -->
+<section id="colaboradores" class="mb-4">
+    <div class="card bg-panel shadow">
+        <div class="card-body">
+            <h2 class="h3 text-white mb-4">
+                <i class="bi bi-people-fill"></i> Colaboradores
+            </h2>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body text-center">
+                            <p class="mb-0 text-light">Juan Pablo Aguilar Saborío</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body text-center">
+                            <p class="mb-0 text-light">Bryan Alpízar Luna</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body text-center">
+                            <p class="mb-0 text-light">Joshua Jara Muñoz</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body text-center">
+                            <p class="mb-0 text-light">Gabriel Sánchez Guerrero</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body text-center">
+                            <p class="mb-0 text-light">Pablo Valenciano</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Objetivo General -->
+<section id="objetivo-general" class="mb-4">
+    <div class="card bg-panel shadow">
+        <div class="card-body">
+            <h2 class="h3 text-white mb-3">
+                <i class="bi bi-bullseye"></i> Objetivo General
+            </h2>
+            <p class="text-light-emphasis">
+                Diseñar e implementar una plataforma web segura, basada en Django, que permita a 
+                usuarios autorizados cifrar archivos mediante criptografía post-cuántica, firmarlos 
+                digitalmente con el algoritmo Dilithium y enviarlos a través de un canal interno seguro, 
+                integrando autenticación biométrica multifactor para garantizar la confidencialidad, 
+                integridad y autenticidad de la información corporativa.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Objetivos Específicos -->
+<section id="objetivos-especificos" class="mb-4">
+    <div class="card bg-panel shadow">
+        <div class="card-body">
+            <h2 class="h3 text-white mb-4">
+                <i class="bi bi-list-check"></i> Objetivos Específicos
+            </h2>
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">1. Autenticación Segura</h3>
+                            <p class="text-light-emphasis small mb-0">
+                                Implementar un sistema de acceso que utilice autenticación biométrica y verificación 
+                                multifactor para asegurar que solo usuarios legítimos puedan ingresar a la plataforma.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">2. Cifrado de Archivos</h3>
+                            <p class="text-light-emphasis small mb-0">
+                                Integrar el algoritmo AES-256-GCM para proteger archivos mediante un cifrado 
+                                simétrico robusto que garantice la confidencialidad de la información.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">3. Intercambio Seguro de Claves</h3>
+                            <p class="text-light-emphasis small mb-0">
+                                Utilizar el mecanismo post-cuántico Kyber (KEM) para encapsular y compartir claves de 
+                                cifrado de manera segura entre los usuarios del sistema.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">4. Firma Digital Post-Cuántica</h3>
+                            <p class="text-light-emphasis small mb-0">
+                                Incorporar el algoritmo Dilithium para generar firmas digitales que permitan verificar la 
+                                integridad del archivo y la autenticidad del remitente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Alcance -->
+<section id="alcance" class="mb-4">
+    <div class="card bg-panel shadow">
+        <div class="card-body">
+            <h2 class="h3 text-white mb-3">
+                <i class="bi bi-diagram-3"></i> Alcance
+            </h2>
+            <p class="text-light-emphasis mb-3">
+                El proyecto SECUREVAULT abarca el desarrollo de una plataforma web interna que 
+                permite a usuarios autorizados cifrar, firmar y enviar archivos de manera segura dentro 
+                de la organización. El sistema incorpora autenticación biométrica, mecanismos de cifrado 
+                post-cuántico y funciones para verificar la integridad de los archivos recibidos.
+            </p>
+            <div class="card bg-secondary-gradient">
+                <div class="card-body">
+                    <h3 class="h6 text-white mb-2">Incluye:</h3>
+                    <ul class="text-light-emphasis small mb-0">
+                        <li>Plataforma web para redes internas de la empresa</li>
+                        <li>Soporte para infraestructura existente</li>
+                        <li>Alineación con políticas corporativas de ciberseguridad</li>
+                        <li>Uso interno y seguro entre colaboradores autorizados</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card bg-secondary-gradient mt-3">
+                <div class="card-body">
+                    <h3 class="h6 text-white mb-2">No contempla:</h3>
+                    <ul class="text-light-emphasis small mb-0">
+                        <li>Comunicación con usuarios externos</li>
+                        <li>Gestión de copias de seguridad</li>
+                        <li>Integración con servicios públicos de almacenamiento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Justificación -->
+<section id="justificacion" class="mb-4">
+    <div class="card bg-panel shadow">
+        <div class="card-body">
+            <h2 class="h3 text-white mb-3">
+                <i class="bi bi-shield-check"></i> Justificación
+            </h2>
+            <p class="text-light-emphasis mb-3">
+                Las empresas enfrentan cada vez más riesgos asociados a ataques cibernéticos 
+                avanzados y al aumento de la capacidad computacional, especialmente con el 
+                crecimiento de la computación cuántica. Algoritmos como Shor y Grover pueden 
+                comprometer la criptografía tradicional, lo que hace necesario adoptar tecnologías 
+                post-cuánticas que protejan la información a largo plazo.
+            </p>
+            <div class="card bg-secondary-gradient">
+                <div class="card-body">
+                    <p class="text-light-emphasis small mb-0">
+                        SECUREVAULT responde a esta necesidad implementando cifrado y firmas digitales 
+                        resistentes a ataques cuánticos. Además, incorpora autenticación biométrica multifactor, 
+                        lo que reduce significativamente el riesgo de accesos no autorizados. Este proyecto 
+                        fortalece la seguridad interna, previene fugas de información y prepara a la organización 
+                        para la transición hacia estándares modernos recomendados por el NIST y organismos 
+                        como CISA.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Marco Teórico -->
+<section id="marco-teorico" class="mb-4">
+    <div class="card bg-panel shadow">
+        <div class="card-body">
+            <h2 class="h3 text-white mb-4">
+                <i class="bi bi-book"></i> Marco Teórico
+            </h2>
+            <div class="row g-3">
+                <!-- Riesgo Cuántico -->
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">Riesgo Cuántico: Shor / Grover</h3>
+                            <p class="text-light-emphasis small mb-2">
+                                <strong>Algoritmo de Shor:</strong> Diseñado para descomponer números enteros en sus factores 
+                                primos en tiempo polinómico, representa un peligro para sistemas basados en factorización 
+                                compleja como RSA y ECC.
+                            </p>
+                            <p class="text-light-emphasis small mb-0">
+                                <strong>Algoritmo de Grover:</strong> Ofrece velocidad cuadrática en búsqueda de elementos en 
+                                bases de datos no estructuradas, reduciendo a la mitad la seguridad efectiva de claves simétricas 
+                                como AES.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PQC y NIST -->
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">PQC y NIST Post-Quantum Project</h3>
+                            <p class="text-light-emphasis small mb-2">
+                                La Criptografía Post-Cuántica (PQC) se refiere a algoritmos diseñados para resistir 
+                                ataques de computadoras cuánticas.
+                            </p>
+                            <p class="text-light-emphasis small mb-0">
+                                El Post-Quantum Project del NIST comenzó en 2016, evaluando 86 algoritmos de 25 países. 
+                                En 2022 se anunciaron los algoritmos seleccionados, incluyendo CRYSTALS-Kyber y 
+                                CRYSTALS-Dilithium.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KEM Kyber -->
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">Key Encapsulation Mechanism (KEM) — Kyber</h3>
+                            <p class="text-light-emphasis small mb-0">
+                                Un mecanismo de encapsulación de claves (KEM) es un proceso criptográfico asimétrico 
+                                para establecer secretos compartidos. Kyber, estandarizado por FIPS 203, es el mecanismo 
+                                principal para intercambio de claves en la era Post-Cuántica, utilizando celosías como 
+                                método de seguridad ante el Algoritmo de Shor.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AES-256-GCM -->
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">AES-256-GCM para Cifrado Simétrico</h3>
+                            <p class="text-light-emphasis small mb-0">
+                                AES-256-GCM utiliza el algoritmo AES con clave de 256 bits y modo Galois/Contador (GCM). 
+                                Es uno de los cifrados más seguros actualmente, con 14 rondas de cifrado. GCM garantiza 
+                                confidencialidad y autenticidad de datos, proporcionando protección adicional ante 
+                                manipulación y amenazas cuánticas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Firmas PQC -->
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">Firmas PQC — Dilithium y SPHINCS+</h3>
+                            <p class="text-light-emphasis small mb-2">
+                                <strong>Dilithium:</strong> Esquema de firma digital basado en retículos, estandarizado 
+                                como FIPS 204. Garantiza integridad de información y autenticidad mediante verificación 
+                                criptográfica.
+                            </p>
+                            <p class="text-light-emphasis small mb-0">
+                                <strong>SPHINCS+:</strong> Firma digital basada en funciones hash sin estado (FIPS 205). 
+                                Elimina riesgo de reutilización de claves, ideal para firmas archivadas de larga duración.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modelo Híbrido -->
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">Modelo Híbrido de Transición</h3>
+                            <p class="text-light-emphasis small mb-0">
+                                Estrategia de seguridad que combina criptografía clásica (RSA, ECC) con algoritmos 
+                                post-cuánticos (Dilithium, Kyber). La comunicación solo se ve comprometida si ambos 
+                                algoritmos son rotos independientemente. NIST y CISA recomiendan este modelo como 
+                                fase inicial de transición a PQC puro.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Amenaza HNDL -->
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">Amenaza: Harvest Now, Decrypt Later</h3>
+                            <p class="text-light-emphasis small mb-0">
+                                Ciberataque donde atacantes recopilan información cifrada actual para descifrarla en el 
+                                futuro con computadoras cuánticas. Consiste en tres fases: cosecha (recopilación de tráfico), 
+                                almacenamiento (puede durar años sin ser detectado) y descifrado (cuando las computadoras 
+                                cuánticas sean suficientemente potentes).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NIST FIPS -->
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">NIST FIPS-203, FIPS-204, FIPS-205</h3>
+                            <p class="text-light-emphasis small">
+                                <strong>FIPS 203:</strong> ML-KEM (Mecanismo de Encapsulación de Claves basado en Retículos Modulares) 
+                                con niveles de seguridad ML-KEM-512, ML-KEM-768 y ML-KEM-1024.
+                            </p>
+                            <p class="text-light-emphasis small">
+                                <strong>FIPS 204:</strong> ML-DSA (Module-Lattice-Based Digital Signature Algorithm) derivado de 
+                                CRYSTALS-Dilithium para firmas digitales.
+                            </p>
+                            <p class="text-light-emphasis small mb-0">
+                                <strong>FIPS 205:</strong> Esquema de firmas digitales basado en funciones hash sin estado, 
+                                derivado de SPHINCS+.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CISA -->
+                <div class="col-lg-6">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h5 text-white mb-2">CISA Quantum Readiness</h3>
+                            <p class="text-light-emphasis small mb-0">
+                                Directrices emitidas por CISA para guiar a organizaciones en la preparación y transición 
+                                hacia criptografía Post-Cuántica. Implica identificar uso de criptografía, evaluar riesgos 
+                                de datos y sistemas, y planificar migración a algoritmos resistentes a computación cuántica. 
+                                Prioriza transición al modelo híbrido y mitigación de amenazas Harvest Now, Decrypt Later.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Descripción Técnica -->
+<section id="descripcion-tecnica" class="mb-4">
+    <div class="card bg-panel shadow">
+        <div class="card-body">
+            <h2 class="h3 text-white mb-3">
+                <i class="bi bi-gear"></i> Descripción Técnica del Sistema
+            </h2>
+            <p class="text-light-emphasis mb-3">
+                SECUREVAULT está desarrollado en Django e integra múltiples tecnologías diseñadas 
+                para proteger la información durante todo su ciclo de vida.
+            </p>
+            
+            <div class="row g-3 mb-3">
+                <div class="col-lg-4">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h6 text-white mb-2">Tecnologías de Cifrado</h3>
+                            <ul class="text-light-emphasis small mb-0">
+                                <li>AES-256-GCM para cifrado de archivos</li>
+                                <li>Kyber (KEM) para intercambio seguro de claves</li>
+                                <li>Dilithium para firmas digitales post-cuánticas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h6 text-white mb-2">Flujo del Sistema</h3>
+                            <ol class="text-light-emphasis small mb-0">
+                                <li>Autenticación biométrica multifactor</li>
+                                <li>Subida y cifrado de archivo</li>
+                                <li>Firma digital con Dilithium</li>
+                                <li>Envío por canal interno seguro</li>
+                                <li>Verificación y desencriptado</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card bg-secondary-gradient h-100">
+                        <div class="card-body">
+                            <h3 class="h6 text-white mb-2">Integración</h3>
+                            <ul class="text-light-emphasis small mb-0">
+                                <li>Compatible con infraestructura interna existente</li>
+                                <li>Respeta políticas de red y firewalls</li>
+                                <li>Módulo de auditoría integrado</li>
+                                <li>Sistemas de monitoreo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-secondary-gradient">
+                <div class="card-body">
+                    <p class="text-light-emphasis small mb-0">
+                        <strong>Seguridad:</strong> Todo el proceso queda registrado en un módulo de auditoría que 
+                        documenta accesos y acciones críticas, garantizando trazabilidad completa y altos niveles 
+                        de seguridad y rendimiento sin afectar la operación actual.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
