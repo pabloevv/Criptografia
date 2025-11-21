@@ -1,23 +1,89 @@
 :root {
-    --securevault-bg: #101822;
-    --securevault-panel: #1c2533;
-    --securevault-gradient-top: #1b263b;
-    --securevault-gradient-bottom: #0f1724;
+    /* Tema: modifica estos tokens para cambiar colores y tipografía sin tocar Bootstrap */
+    --sv-font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --sv-text: #e8ecff;
+    --sv-text-rgb: 232, 236, 255;
+    --sv-text-muted: #aeb7d4;
+    --sv-text-muted-rgb: 174, 183, 212;
+    --sv-heading: #ffffff;
+    --sv-accent: #6de9ff;
+    --sv-accent-rgb: 109, 233, 255;
+    --sv-link-hover: #8fefff;
+
+    --sv-body-bg-primary: #1d2a44;
+    --sv-body-bg-secondary: #0b0f17;
+    --sv-panel-bg: #1c2533;
+    --sv-panel-border: rgba(255, 255, 255, 0.05);
+    --sv-card-border: rgba(255, 255, 255, 0.08);
+
+    --sv-primary-1: #6a4dfa;
+    --sv-primary-2: #3d8bfd;
+    --sv-primary-dark: #0b1520;
+
+    --sv-form-bg: rgba(255, 255, 255, 0.05);
+    --sv-form-border: rgba(255, 255, 255, 0.2);
+    --sv-file-button-bg: rgba(255, 255, 255, 0.1);
+
+    /* Sin tocar Bootstrap: redefinimos sus tokens */
+    --bs-body-color: var(--sv-text);
+    --bs-body-color-rgb: var(--sv-text-rgb);
+    --bs-secondary-color: var(--sv-text-muted);
+    --bs-secondary-rgb: var(--sv-text-muted-rgb);
+    --bs-heading-color: var(--sv-heading);
+    --bs-link-color: var(--sv-accent);
+    --bs-link-color-rgb: var(--sv-accent-rgb);
+    --bs-link-hover-color: var(--sv-link-hover);
+    --bs-link-hover-color-rgb: 143, 239, 255;
+
+    /* Aliases para compatibilidad con estilos existentes */
+    --securevault-bg: var(--sv-body-bg-primary);
+    --securevault-panel: var(--sv-panel-bg);
+    --securevault-gradient-top: var(--sv-body-bg-primary);
+    --securevault-gradient-bottom: var(--sv-body-bg-secondary);
 }
 
 body {
-    background: radial-gradient(circle at top, #1d2a44 0%, #0b0f17 60%) fixed;
+    background: radial-gradient(circle at top, var(--sv-body-bg-primary) 0%, var(--sv-body-bg-secondary) 60%) fixed;
+    color: var(--sv-text);
+    font-family: var(--sv-font-family);
     min-height: 100vh;
 }
 
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6, .p {
+    color: var(--sv-heading);
+    font-family: var(--sv-font-family);
+}
+
+.sv-text {
+    color: var(--sv-text);
+}
+
+.sv-text-muted,
+.text-light-emphasis {
+    color: var(--sv-text-muted) !important;
+}
+
+.text-muted {
+    color: var(--sv-text-muted) !important;
+}
+
+a {
+    color: var(--sv-accent);
+}
+
+a:hover {
+    color: var(--sv-link-hover);
+}
+
 .bg-panel {
-    background-color: var(--securevault-panel);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: var(--sv-panel-bg);
+    border: 1px solid var(--sv-panel-border);
 }
 
 .bg-secondary-gradient {
-    background: linear-gradient(135deg, var(--securevault-gradient-top), var(--securevault-gradient-bottom));
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(135deg, var(--sv-body-bg-primary), var(--sv-body-bg-secondary));
+    border: 1px solid var(--sv-card-border);
 }
 
 .card {
@@ -27,14 +93,14 @@ body {
 .form-control,
 .form-control:focus,
 .form-select {
-    background-color: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: #fff;
+    background-color: var(--sv-form-bg);
+    border-color: var(--sv-form-border);
+    color: var(--sv-text);
 }
 
 .form-control::file-selector-button {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #fff;
+    background-color: var(--sv-file-button-bg);
+    color: var(--sv-text);
     border: none;
 }
 
@@ -47,7 +113,7 @@ body {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #6a4dfa, #3d8bfd);
+    background: linear-gradient(135deg, var(--sv-primary-1), var(--sv-primary-2));
     border: none;
 }
 
@@ -56,11 +122,44 @@ body {
 }
 
 .btn-outline-info {
-    color: #6de9ff;
-    border-color: #6de9ff;
+    color: var(--sv-accent);
+    border-color: var(--sv-accent);
 }
 
 .btn-outline-info:hover {
-    background-color: #6de9ff;
-    color: #0b1520;
+    background-color: var(--sv-accent);
+    color: var(--sv-primary-dark);
+}
+
+/* Login card: fuerza colores legibles sin inline styles */
+.login-card {
+    --bs-card-color: var(--sv-text);
+    --bs-body-color: var(--sv-text);
+    --bs-secondary-color: var(--sv-text-muted);
+    --bs-heading-color: var(--sv-heading);
+    color: var(--sv-text);
+}
+
+.login-card .card-body {
+    color: var(--sv-text);
+}
+
+.login-card .card-body * {
+    color: var(--sv-text) !important;
+}
+
+.login-card .card-body .text-muted {
+    color: var(--sv-text-muted) !important;
+}
+
+.login-card .card-body h1,
+.login-card .card-body h2,
+.login-card .card-body h3,
+.login-card .card-body h4 {
+    color: var(--sv-heading) !important;
+}
+
+.card .bg-secondary-gradient .login-card
+{
+    background-color: #0b1520;
 }
